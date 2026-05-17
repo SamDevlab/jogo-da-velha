@@ -1,0 +1,176 @@
+/* ==========================================================================
+   ESTILO JOGO DA VELHA - MADEIRA PREMIUM (BOTÕES SIMÉTRICOS)
+   ========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Crimson Pro', serif;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;700&display=swap');
+
+body {
+    background: radial-gradient(circle, #3d2c1f 0%, #1a110a 100%);
+    color: #e5ccb0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 10px;
+}
+
+h1 {
+    margin-bottom: 5px;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #f7e0bc;
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.2), -1px -1px 0px rgba(0, 0, 0, 0.5);
+    letter-spacing: 1px;
+}
+
+.status {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    height: 25px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #caa582; 
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.8), -1px -1px 0px rgba(255, 255, 255, 0.1);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.status.vez-x { color: #caa582; }
+.status.vez-o { color: #e8d0b5; }
+.status.vitoria {
+    color: #dfb15b;
+    text-shadow: 0 0 10px rgba(223, 177, 91, 0.4), 2px 2px 2px rgba(0, 0, 0, 0.9);
+}
+.status.empate {
+    color: #a89481;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* O Tabuleiro principal */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 12px; 
+    background-color: #513824; 
+    padding: 15px;
+    border-radius: 16px;
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.6),
+        inset 0 8px 16px rgba(0,0,0,0.8),
+        0 0 0 4px #422d1e;
+    border: 1px solid #5c412f;
+    background: repeating-linear-gradient(
+        45deg,
+        #513824,
+        #513824 2px,
+        #47311f 2px,
+        #47311f 4px
+    );
+}
+
+/* Cada quadrado do tabuleiro */
+.cell {
+    background: linear-gradient(135deg, #bd9673 0%, #a07a58 100%);
+    border: 1px solid #856141;
+    border-radius: 8px;
+    font-size: 3.5rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 
+        inset 1px 1px 2px rgba(255,255,255,0.4),
+        inset -2px -2px 5px rgba(0,0,0,0.5),
+        4px 4px 8px rgba(0,0,0,0.4);
+    transition: all 0.15s ease;
+}
+
+.cell:hover {
+    background: linear-gradient(135deg, #caa582 0%, #ad8764 100%);
+    transform: translateY(-2px);
+    box-shadow: 
+        inset 1px 1px 3px rgba(255,255,255,0.5),
+        inset -2px -2px 6px rgba(0,0,0,0.3),
+        6px 6px 12px rgba(0,0,0,0.5);
+}
+
+.cell:active {
+    transform: translateY(2px);
+    box-shadow: 
+        inset 3px 3px 6px rgba(0,0,0,0.7),
+        1px 1px 2px rgba(0,0,0,0.2);
+    background: linear-gradient(135deg, #8f6a4a 0%, #a07a58 100%);
+}
+
+.cell.X {
+    color: #802626;
+    text-shadow: 1px 1px 1px rgba(255,255,255,0.1), -1px -1px 2px rgba(0,0,0,0.7);
+}
+
+.cell.O {
+    color: #f2dec9;
+    text-shadow: 1px 1px 1px rgba(255,255,255,0.2), -1px -1px 2px rgba(0,0,0,0.7);
+}
+
+/* Peças vencedoras */
+.cell.winner {
+    background: linear-gradient(135deg, #d9b48f 0%, #bd9673 100%);
+    border-color: #f7e0bc;
+    animation: woodWinnerPulse 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes woodWinnerPulse {
+    from { box-shadow: inset 0 0 10px rgba(255,255,255,0.4), 0 0 8px #caa582; }
+    to { box-shadow: inset 0 0 20px rgba(255,255,255,0.6), 0 0 18px #f7e0bc; }
+}
+
+/* Container dos botões inferiores */
+.controls-container {
+    display: flex;
+    gap: 15px; 
+    margin-top: 25px;
+}
+
+/* Estilo unificado com LARGURA FIXA (width) para ficarem idênticos */
+.mode-btn, .reset-btn {
+    width: 210px; /* Garante que ambos tenham exatamente o mesmo tamanho horizontal */
+    height: 48px; /* Altura fixa para manter o alinhamento vertical perfeito */
+    padding: 0 10px; /* Ajuste interno para comportar o texto */
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: #2b1d13;
+    background: linear-gradient(180deg, #caa582 0%, #a07a58 100%);
+    border: 1px solid #856141;
+    border-radius: 8px;
+    cursor: pointer;
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.mode-btn:hover, .reset-btn:hover {
+    color: #1f140c;
+    background: linear-gradient(180deg, #d5b393 0%, #ad8764 100%);
+    transform: scale(1.02);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+}
+
+.mode-btn:active, .reset-btn:active {
+    transform: translateY(2px) scale(0.98);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    background: linear-gradient(180deg, #a07a58 0%, #caa582 100%);
+}
